@@ -1,0 +1,153 @@
+================================================================================
+  VECTOR MODELS - БЫСТРЫЙ СТАРТ
+================================================================================
+
+📦 ВСЕ ФАЙЛЫ ТЕПЕРЬ В ПАПКЕ vector_models/
+
+🚀 ЗАПУСК ИЗ КОРНЯ ПРОЕКТА (c:\NLP\):
+
+1. Проверка системы:
+   > python check_system.py
+
+2. Быстрый тест (5 минут):
+   > python run_quick_test.py
+
+3. Полный эксперимент (2-4 часа):
+   > python run_full_experiment.py
+
+4. Визуализация результатов:
+   > python run_visualization.py
+
+5. Примеры использования:
+   > python run_examples.py
+
+================================================================================
+
+📁 СТРУКТУРА ПРОЕКТА:
+
+NLP/
+├── vector_models/              # Пакет с моделями (ВСЕ ФАЙЛЫ ЗДЕСЬ!)
+│   ├── embedding_models.py     # Обучение моделей
+│   ├── embedding_evaluation.py # Оценка качества
+│   ├── quick_test_embeddings.py
+│   ├── train_embeddings_experiments.py
+│   └── ...                     # Документация
+│
+├── run_quick_test.py           # Скрипты запуска
+├── run_full_experiment.py
+├── run_visualization.py
+├── run_examples.py
+├── check_system.py
+├── run_vector_models.bat       # Меню для Windows
+└── ria_ru_corpus_advanced_cleaned.jsonl
+
+================================================================================
+
+💡 WINDOWS: ИНТЕРАКТИВНОЕ МЕНЮ
+
+Просто запустите:
+> run_vector_models.bat
+
+Появится меню с опциями:
+1. Проверить зависимости
+2. Быстрый тест
+3. Полный эксперимент
+4. Визуализация
+5. Примеры
+6. Установить зависимости
+7. Документация
+
+================================================================================
+
+📚 ДОКУМЕНТАЦИЯ ТЕПЕРЬ В vector_models/:
+
+- vector_models/EMBEDDINGS_START_HERE.txt
+- vector_models/QUICKSTART.md
+- vector_models/EMBEDDINGS_README.md
+- vector_models/COMMANDS_REFERENCE.txt
+- vector_models/PROJECT_FILES_INDEX.md
+
+================================================================================
+
+🎯 ИСПОЛЬЗОВАНИЕ ИЗ КОДА:
+
+from vector_models import (
+    CorpusLoader,
+    Word2VecTrainer,
+    WordEmbeddingsEvaluator
+)
+
+# Загрузка
+loader = CorpusLoader()
+documents = loader.load_corpus("ria_ru_corpus_advanced_cleaned.jsonl")
+sentences = loader.prepare_sentences(documents)
+
+# Обучение
+trainer = Word2VecTrainer()
+model, metrics = trainer.train(sentences, vector_size=100, sg=1)
+
+# Оценка
+evaluator = WordEmbeddingsEvaluator(model, 'Word2Vec')
+
+================================================================================
+
+⚠️ ВАЖНО:
+
+1. Все файлы модулей теперь в vector_models/
+2. Запускайте скрипты ИЗ КОРНЯ проекта (c:\NLP\)
+3. Импорты внутри vector_models/ используют относительные пути
+4. Корпус должен быть в корне: ria_ru_corpus_advanced_cleaned.jsonl
+
+================================================================================
+
+✅ ПРОВЕРОЧНЫЙ СПИСОК:
+
+☐ Активировано виртуальное окружение (venv\Scripts\activate)
+☐ Установлены зависимости (pip install -r requirements.txt)
+☐ Корпус на месте (ria_ru_corpus_advanced_cleaned.jsonl)
+☐ Запущена проверка системы (python check_system.py)
+☐ Готовы к работе!
+
+================================================================================
+
+🚀 ТИПИЧНЫЙ WORKFLOW:
+
+# Из корня проекта c:\NLP\
+cd c:\NLP
+
+# Активация окружения
+venv\Scripts\activate
+
+# Проверка
+python check_system.py
+
+# Быстрый тест
+python run_quick_test.py
+
+# Если все ОК - полный эксперимент
+python run_full_experiment.py
+
+# Визуализация
+python run_visualization.py
+
+================================================================================
+
+📊 РЕЗУЛЬТАТЫ СОХРАНЯЮТСЯ В:
+
+embeddings_output/
+├── models/         # Обученные модели
+├── results/        # Метрики (CSV, JSON)
+└── visualizations/ # Графики
+
+================================================================================
+
+❓ ВОПРОСЫ?
+
+1. Читайте документацию в vector_models/
+2. Проверяйте логи - они подробные
+3. Используйте run_vector_models.bat для меню
+
+================================================================================
+
+Удачи! 🎓
+

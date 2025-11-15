@@ -1,0 +1,448 @@
+================================================================================
+  СПРАВОЧНИК КОМАНД - EMBEDDINGS PROJECT
+================================================================================
+
+🔧 УСТАНОВКА И НАСТРОЙКА
+================================================================================
+
+# Активация виртуального окружения
+Windows:    venv\Scripts\activate
+Linux/Mac:  source venv/bin/activate
+
+# Установка зависимостей
+pip install -r requirements.txt
+
+# Обновление pip
+python -m pip install --upgrade pip
+
+# Проверка установленных пакетов
+pip list | grep gensim
+pip list | grep fasttext
+
+================================================================================
+
+✅ ПРОВЕРКА СИСТЕМЫ
+================================================================================
+
+# Полная проверка всех зависимостей
+python check_dependencies.py
+
+# Проверка Python версии
+python --version
+
+# Проверка доступной памяти (Windows)
+wmic OS get FreePhysicalMemory
+
+================================================================================
+
+🚀 ЗАПУСК ЭКСПЕРИМЕНТОВ
+================================================================================
+
+# 1. БЫСТРЫЙ ТЕСТ (2-5 минут, 500 документов)
+python quick_test_embeddings.py
+
+# 2. ПОЛНЫЙ ЭКСПЕРИМЕНТ (2-4 часа, все документы)
+python train_embeddings_experiments.py
+
+# 3. ВИЗУАЛИЗАЦИЯ РЕЗУЛЬТАТОВ
+python embeddings_visualization.py
+
+# 4. ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ МОДЕЛЕЙ
+python use_embeddings_example.py
+
+# 5. ИНТЕРАКТИВНОЕ МЕНЮ (только Windows)
+run_embeddings_project.bat
+
+================================================================================
+
+📊 РАБОТА С РЕЗУЛЬТАТАМИ
+================================================================================
+
+# Просмотр метрик в консоли
+head -20 embeddings_output/results/embeddings_metrics.csv
+
+# Открыть CSV в Excel (Windows)
+start excel embeddings_output\results\embeddings_metrics.csv
+
+# Открыть папку с графиками
+Windows:    start explorer embeddings_output\visualizations
+Linux:      xdg-open embeddings_output/visualizations
+Mac:        open embeddings_output/visualizations
+
+# Просмотр отчета
+Windows:    type embeddings_output\visualizations\summary_report.txt
+Linux/Mac:  cat embeddings_output/visualizations/summary_report.txt
+
+================================================================================
+
+📁 УПРАВЛЕНИЕ ФАЙЛАМИ
+================================================================================
+
+# Просмотр размера выходных файлов
+Windows:    dir embeddings_output\models /s
+Linux/Mac:  du -sh embeddings_output/models/*
+
+# Количество обученных моделей
+Windows:    dir /b embeddings_output\models\*.model | find /c ".model"
+Linux/Mac:  ls -1 embeddings_output/models/*.model | wc -l
+
+# Очистка результатов (ОСТОРОЖНО! Удалит все обученные модели)
+Windows:    rmdir /s /q embeddings_output
+Linux/Mac:  rm -rf embeddings_output
+
+# Создать архив результатов
+Windows:    tar -czf embeddings_results.tar.gz embeddings_output
+Linux/Mac:  tar -czf embeddings_results.tar.gz embeddings_output
+
+================================================================================
+
+🔍 АНАЛИЗ ДАННЫХ
+================================================================================
+
+# Запуск Python интерактивно
+python -i
+
+# В интерактивном режиме:
+>>> import pandas as pd
+>>> df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv')
+>>> df.head()
+>>> df['model_type'].value_counts()
+>>> df.groupby('model_type')['analogy_accuracy'].mean()
+>>> df.nlargest(5, 'analogy_accuracy')[['model_name', 'analogy_accuracy']]
+
+# Простая статистика с pandas
+python -c "import pandas as pd; df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv'); print(df.describe())"
+
+================================================================================
+
+🛠️ РАБОТА С МОДЕЛЯМИ
+================================================================================
+
+# Загрузка модели в интерактивном режиме
+python -i -c "from gensim.models import Word2Vec; model = Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model')"
+
+# Затем в интерактивном режиме:
+>>> model.wv.most_similar('россия', topn=5)
+>>> model.wv.similarity('россия', 'москва')
+>>> model.wv.most_similar(positive=['женщина', 'король'], negative=['мужчина'], topn=1)
+
+# Экспорт модели в word2vec формат
+python -c "from gensim.models import Word2Vec; model = Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model'); model.wv.save_word2vec_format('word2vec.txt', binary=False)"
+
+================================================================================
+
+📝 РАБОТА С ДОКУМЕНТАЦИЕЙ
+================================================================================
+
+# Открыть документацию
+Windows:
+    start QUICKSTART.md
+    start EMBEDDINGS_README.md
+    start EMBEDDINGS_PROJECT_SUMMARY.md
+
+Linux:
+    xdg-open QUICKSTART.md
+    xdg-open EMBEDDINGS_README.md
+
+Mac:
+    open QUICKSTART.md
+    open EMBEDDINGS_README.md
+
+# Просмотр в консоли
+Windows:    type EMBEDDINGS_START_HERE.txt
+Linux/Mac:  cat EMBEDDINGS_START_HERE.txt
+            less EMBEDDINGS_START_HERE.txt
+
+# Поиск в документации
+Windows:    findstr /i "word2vec" EMBEDDINGS_README.md
+Linux/Mac:  grep -i "word2vec" EMBEDDINGS_README.md
+
+================================================================================
+
+🔧 НАСТРОЙКА ЭКСПЕРИМЕНТОВ
+================================================================================
+
+# Быстрый эксперимент (малый корпус)
+python -c "
+from train_embeddings_experiments import EmbeddingsExperiment
+exp = EmbeddingsExperiment('ria_ru_corpus_cleaned.jsonl')
+exp.load_corpus(max_docs=1000)
+exp.run_word2vec_experiments([100], [5], 5)
+exp.save_results()
+"
+
+# Только Word2Vec
+# Отредактируйте train_embeddings_experiments.py:
+# Закомментируйте все кроме run_word2vec_experiments()
+
+# Изменение параметров
+# Откройте train_embeddings_experiments.py в редакторе:
+Windows:    notepad train_embeddings_experiments.py
+Linux:      nano train_embeddings_experiments.py
+Mac:        open -e train_embeddings_experiments.py
+
+================================================================================
+
+🐛 ОТЛАДКА И ДИАГНОСТИКА
+================================================================================
+
+# Запуск с verbose логами
+python -u train_embeddings_experiments.py 2>&1 | tee experiment.log
+
+# Проверка памяти во время работы (Linux)
+watch -n 5 free -h
+
+# Проверка процессов Python
+Windows:    tasklist | findstr python
+Linux:      ps aux | grep python
+Mac:        ps aux | grep python
+
+# Мониторинг использования CPU
+Windows:    wmic cpu get loadpercentage
+Linux:      top -p $(pgrep python)
+
+# Проверка корпуса
+python -c "
+import json
+with open('ria_ru_corpus_cleaned.jsonl', 'r', encoding='utf-8') as f:
+    doc_count = sum(1 for _ in f)
+print(f'Документов в корпусе: {doc_count}')
+"
+
+# Проверка первого документа
+python -c "
+import json
+with open('ria_ru_corpus_cleaned.jsonl', 'r', encoding='utf-8') as f:
+    doc = json.loads(f.readline())
+    print('Поля:', list(doc.keys()))
+    print('Текст (первые 100 символов):', doc['text'][:100])
+"
+
+================================================================================
+
+⚡ ОПТИМИЗАЦИЯ ПРОИЗВОДИТЕЛЬНОСТИ
+================================================================================
+
+# Использование всех CPU ядер
+# В коде измените: workers=os.cpu_count()
+
+# Проверка количества ядер
+python -c "import os; print(f'CPU cores: {os.cpu_count()}')"
+
+# Ограничение памяти Python (Linux)
+ulimit -v 8000000  # 8GB в KB
+
+# Приоритет процесса (Windows)
+start /low python train_embeddings_experiments.py
+
+# Приоритет процесса (Linux)
+nice -n 19 python train_embeddings_experiments.py
+
+# Фоновый запуск с логом (Linux/Mac)
+nohup python train_embeddings_experiments.py > experiment.log 2>&1 &
+
+# Проверка прогресса (если запущен в фоне)
+tail -f experiment.log
+
+================================================================================
+
+📊 ГЕНЕРАЦИЯ ОТЧЕТОВ
+================================================================================
+
+# Создать краткий отчет
+python -c "
+import pandas as pd
+df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv')
+print('=== КРАТКИЙ ОТЧЕТ ===')
+print(f'Всего моделей: {len(df)}')
+print(f'\nПо типам:\n{df[\"model_type\"].value_counts()}')
+print(f'\nЛучшая по Word Analogy:\n{df.nlargest(1, \"analogy_accuracy\")[[\"model_name\", \"analogy_accuracy\"]]}')
+"
+
+# Экспорт в Excel (требует openpyxl)
+pip install openpyxl
+python -c "import pandas as pd; df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv'); df.to_excel('embeddings_metrics.xlsx', index=False)"
+
+# Создать HTML отчет
+python -c "import pandas as pd; df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv'); df.to_html('embeddings_report.html')"
+
+================================================================================
+
+🔄 GIT КОМАНДЫ (если используется)
+================================================================================
+
+# Инициализация репозитория
+git init
+git add .
+git commit -m "Initial commit: Embeddings project"
+
+# Игнорировать большие файлы
+echo "embeddings_output/" >> .gitignore
+echo "*.model" >> .gitignore
+echo "*.jsonl" >> .gitignore
+echo "venv/" >> .gitignore
+echo "__pycache__/" >> .gitignore
+git add .gitignore
+git commit -m "Add .gitignore"
+
+# Создать release tag
+git tag -a v1.0.0 -m "Version 1.0.0: Full implementation"
+git push origin v1.0.0
+
+================================================================================
+
+💾 BACKUP И ВОССТАНОВЛЕНИЕ
+================================================================================
+
+# Backup всех результатов
+Windows:    xcopy embeddings_output backup_embeddings /E /I
+Linux/Mac:  cp -r embeddings_output backup_embeddings
+
+# Backup только моделей
+Windows:    xcopy embeddings_output\models backup_models /E /I
+Linux/Mac:  cp -r embeddings_output/models backup_models
+
+# Создать архив с датой
+Windows:    tar -czf embeddings_backup_%date:~-4,4%%date:~-7,2%%date:~-10,2%.tar.gz embeddings_output
+Linux/Mac:  tar -czf embeddings_backup_$(date +%Y%m%d).tar.gz embeddings_output
+
+# Восстановление из архива
+tar -xzf embeddings_backup_20251114.tar.gz
+
+================================================================================
+
+🧪 ТЕСТИРОВАНИЕ
+================================================================================
+
+# Запуск только одной модели для теста
+python -c "
+from embedding_models import CorpusLoader, Word2VecTrainer
+loader = CorpusLoader()
+docs = loader.load_corpus('ria_ru_corpus_cleaned.jsonl', max_docs=100)
+sentences = loader.prepare_sentences(docs)
+trainer = Word2VecTrainer()
+model, metrics = trainer.train(sentences, vector_size=50, window=3, sg=1)
+print('Успешно! Метрики:', metrics)
+"
+
+# Проверка одной метрики
+python -c "
+from gensim.models import Word2Vec
+from embedding_evaluation import WordEmbeddingsEvaluator, TestDataGenerator
+model = Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model')
+evaluator = WordEmbeddingsEvaluator(model, 'Word2Vec')
+test_gen = TestDataGenerator()
+analogies = test_gen.generate_russian_analogies()
+metrics = evaluator.evaluate_word_analogy(analogies)
+print('Analogy metrics:', metrics)
+"
+
+================================================================================
+
+📚 ПОЛЕЗНЫЕ PYTHON СКРИПТЫ
+================================================================================
+
+# Сравнение двух моделей
+python -c "
+from gensim.models import Word2Vec
+m1 = Word2Vec.load('embeddings_output/models/Word2Vec_CBOW_dim100_win5.model')
+m2 = Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model')
+word = 'россия'
+print('CBOW похожие:', m1.wv.most_similar(word, topn=3))
+print('Skip-gram похожие:', m2.wv.most_similar(word, topn=3))
+"
+
+# Поиск лучшей модели по метрике
+python -c "
+import pandas as pd
+df = pd.read_csv('embeddings_output/results/embeddings_metrics.csv')
+best = df.loc[df['analogy_accuracy'].idxmax()]
+print(f'Лучшая модель: {best[\"model_name\"]}')
+print(f'Accuracy: {best[\"analogy_accuracy\"]:.4f}')
+"
+
+# Визуализация векторов (требует sklearn)
+python -c "
+from gensim.models import Word2Vec
+from sklearn.manifold import TSNE
+import matplotlib.pyplot as plt
+model = Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model')
+words = ['россия', 'москва', 'президент', 'экономика', 'война', 'мир']
+vectors = [model.wv[w] for w in words if w in model.wv]
+tsne = TSNE(n_components=2, random_state=42)
+coords = tsne.fit_transform(vectors)
+plt.figure(figsize=(10, 8))
+plt.scatter(coords[:, 0], coords[:, 1])
+for i, word in enumerate(words):
+    plt.annotate(word, (coords[i, 0], coords[i, 1]))
+plt.savefig('word_vectors_visualization.png')
+print('Сохранено в word_vectors_visualization.png')
+"
+
+================================================================================
+
+🎓 БЫСТРЫЕ ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ
+================================================================================
+
+# Word2Vec: Похожие слова
+python -c "from gensim.models import Word2Vec; m=Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model'); print(m.wv.most_similar('россия', topn=5))"
+
+# Word2Vec: Аналогия
+python -c "from gensim.models import Word2Vec; m=Word2Vec.load('embeddings_output/models/Word2Vec_Skip-gram_dim100_win5.model'); print(m.wv.most_similar(positive=['женщина','король'], negative=['мужчина'], topn=1))"
+
+# Doc2Vec: Инференс
+python -c "from gensim.models import Doc2Vec; m=Doc2Vec.load('embeddings_output/models/Doc2Vec_PV-DM_dim100_win5.model'); v=m.infer_vector('президент россии подписал указ'.split()); print(f'Вектор документа: размерность {len(v)}')"
+
+# FastText: OOV слово
+python -c "from gensim.models import FastText; m=FastText.load('embeddings_output/models/FastText_skipgram_dim100_win5.model'); v=m.wv['несуществующееслово123']; print(f'Вектор OOV слова получен: размерность {len(v)}')"
+
+================================================================================
+
+📞 ПОМОЩЬ
+================================================================================
+
+# Показать все доступные команды Python модуля
+python -c "import embedding_models; help(embedding_models)"
+
+# Показать docstring функции
+python -c "from embedding_models import Word2VecTrainer; help(Word2VecTrainer.train)"
+
+# Список всех функций модуля
+python -c "import embedding_models; print(dir(embedding_models))"
+
+# Python interactive help
+python
+>>> help()
+>>> help(gensim.models.Word2Vec)
+>>> quit()
+
+================================================================================
+
+✨ ПОДСКАЗКИ
+================================================================================
+
+# Быстрый доступ к этому файлу
+Windows:    type COMMANDS_REFERENCE.txt
+Linux/Mac:  cat COMMANDS_REFERENCE.txt | less
+
+# Поиск команды в этом файле
+Windows:    findstr /i "word2vec" COMMANDS_REFERENCE.txt
+Linux/Mac:  grep -i "word2vec" COMMANDS_REFERENCE.txt
+
+# Создать alias для частых команд (Linux/Mac)
+echo "alias embtest='python quick_test_embeddings.py'" >> ~/.bashrc
+echo "alias embrun='python train_embeddings_experiments.py'" >> ~/.bashrc
+source ~/.bashrc
+
+# Запомнить команды в истории (Linux/Mac)
+history | grep python > my_python_commands.txt
+
+================================================================================
+
+Для получения дополнительной помощи см. документацию:
+- EMBEDDINGS_START_HERE.txt
+- QUICKSTART.md
+- EMBEDDINGS_README.md
+
+================================================================================
+
