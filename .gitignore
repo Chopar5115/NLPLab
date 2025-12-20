@@ -1,0 +1,36 @@
+# Batch files
+*.bat
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.md
+
+# Virtual environments
+venv/
+venv_old_py314/
+venv_*/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific folders
+models/
+embeddings_output/
+hf_models/
+test_models/
+vector_models/
+

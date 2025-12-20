@@ -1,0 +1,40 @@
+# Requirements for Python 3.9
+# Core scientific computing
+numpy>=1.26.0,<2.0.0
+scipy>=1.13.0,<1.14.0
+pandas>=2.3.0
+scikit-learn>=1.6.0
+
+# NLP Libraries
+gensim==4.3.3
+nltk>=3.9.0
+pymorphy3>=2.0.6
+razdel>=0.5.0
+tokenizers>=0.22.0
+sentencepiece>=0.2.0
+
+# Visualization
+matplotlib>=3.9.0
+seaborn>=0.13.0
+plotly>=6.3.0
+
+# Web scraping
+beautifulsoup4>=4.14.0
+lxml>=6.0.0
+requests>=2.32.0
+
+# Streamlit and dependencies
+streamlit>=1.50.0
+altair>=5.5.0
+pydeck>=0.9.0
+protobuf>=6.33.0,<7.0.0
+
+# Utilities
+tqdm>=4.67.0
+huggingface-hub>=1.1.0
+pyyaml>=6.0.0
+toml>=0.10.0
+
+# Note: fasttext and glove-python-binary are excluded due to compilation issues
+# If needed, install them separately using pre-compiled wheels
+
